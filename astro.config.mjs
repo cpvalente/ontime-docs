@@ -28,6 +28,7 @@ export default defineConfig({
         replacesTitle: true,
       },
       customCss: ["./src/styles/custom.css"],
+      routeMiddleware: "./src/routeData.ts",
       head: [
         {
           tag: "meta",
