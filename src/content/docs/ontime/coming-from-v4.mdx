@@ -1,0 +1,41 @@
+---
+title: Coming from Ontime v4
+description: Bring your v4 projects into Ontime v5. Your v4 files stay untouched.
+---
+
+Ontime v5 keeps its data apart from v4. Your v4 projects stay where they are, unchanged, and v4 keeps working.
+
+## Bring a project into v5
+
+1. Find the v4 projects folder (see below).
+2. In Ontime v5, choose **Import project**, from the welcome dialog or from **Settings → Project → Projects**.
+3. Pick a project file from the v4 folder.
+
+Ontime converts a copy and loads it. The original v4 file is not changed. Import each project you want to keep.
+
+## Where the v4 projects are
+
+In the desktop app, open the application menu **File → Open Data Folder → Ontime v4 projects**.
+
+Otherwise, the folder is:
+
+| System  | Folder                                          |
+| ------- | ----------------------------------------------- |
+| macOS   | `~/Library/Application Support/Ontime/projects` |
+| Windows | `%APPDATA%\Ontime\projects`                     |
+| Linux   | `~/.Ontime/projects`                            |
+| Docker  | `projects/` in the folder mounted at `/data`    |
+
+In a browser, the folder is on the machine running Ontime, not on yours.
+
+## What to set up again
+
+In v5 each project keeps its own logo, custom views, CSS override and translations. An imported v4 project brings its rundowns and settings, not these. Add them to the project after you import it:
+
+- the logo, in **Settings → Project → Project data**
+- the CSS override and translations, in **Settings → Views → View settings**
+- custom views, in **Settings → Views → Custom views**
+
+## Where v5 keeps its data
+
+Ontime v5 writes only to a `v5` folder inside the v4 data folder, so v4 data is never overwritten.
