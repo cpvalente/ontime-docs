@@ -10,7 +10,7 @@ https://cloud.getontime.no/my-stage/teleprompter
 The <mark>Teleprompter</mark> view shows the script of your rundown as large, scrolling text for the person on stage. \
 The script lives in the rundown, next to everything else about the show. Each event keeps its own script, so a change to the running order is a change to the script.
 
-![Ontime](../../../../assets/screenshots/views/10-teleprompter.png)
+![Teleprompter view showing the script of the loaded event, with a marker at the reading position](../../../../assets/screenshots/views/10-teleprompter.png)
 
 :::note[Completely controllable over Companion]
 The teleprompter playback can be fully controlled from [Bitfocus Companion](/additional-notes/companion-module): play and pause, speed, previous and next event, jumping to an event or the top of the script, nudging the script, switching the reading mode and blacking out the follower screens. No keyboard needed. \
@@ -32,11 +32,17 @@ Choose the field, the line length and the event heading in `Editor` -> `Settings
 
 Each screen has a role, set in the view options. The role is saved in the URL as `role`.
 
+![Role options in the teleprompter: Independent, Controller and Follower](../../../../assets/screenshots/views/10-teleprompter-roles.png)
+
 - **Independent** (`local`, default): scrolls on its own, other screens are not affected
 - **Controller** (`controller`): moves every Follower screen along with it
 - **Follower** (`remote`): shows where the Controller is reading and cannot scroll. This is the screen for your presenter
 
 A typical setup is a Follower screen in front of the presenter, with the operator working from a Controller screen or from Companion.
+
+Lines break in the same place on every Controller and Follower screen, whatever its size or shape, so they all show the same line at the reading marker. Each screen keeps its own layout, and one can be mirrored for a reflected display.
+
+![Twelve teleprompter screens of different sizes, one of them mirrored, all reading the same line](../../../../assets/screenshots/views/10-teleprompter-screens.png)
 
 ## Playback
 
@@ -44,6 +50,10 @@ The teleprompter reads on like a media player, with a reading speed in lines per
 
 - **Event by event**: follows the event loaded in Ontime and stops at the end of each script
 - **Whole script**: reads continuously through the script of every event
+
+Move the mouse on an Independent or Controller screen to show the playback controls.
+
+![Controller screen with the playback controls at the bottom](../../../../assets/screenshots/views/10-teleprompter-controller.png)
 
 A Controller screen can also **black out** every Follower. The text disappears while the playback carries on underneath.
 
