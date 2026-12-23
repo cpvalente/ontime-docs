@@ -5,3 +5,8 @@ packageExtensions:
   "@astrojs/astro2tsx":
     dependencies:
       "@emnapi/runtime": "1.11.3"
+
+# keep the satteri native binding linked when the Vercel build cache is reused
+publicHoistPattern:
+  - "@bruits/satteri-*"
+  - satteri
