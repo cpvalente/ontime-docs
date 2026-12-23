@@ -1,0 +1,7 @@
+packages:
+  - "."
+
+packageExtensions:
+  "@astrojs/astro2tsx":
+    dependencies:
+      "@emnapi/runtime": "1.11.3"
