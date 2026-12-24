@@ -149,7 +149,12 @@ export default defineConfig({
       sidebar: [
         {
           label: "Start here",
-          items: ["ontime/getting-started", "interface", "ontime/faq"],
+          items: [
+            "ontime/getting-started",
+            "interface",
+            { label: "What's new in v5", link: "/ontime/coming-from-v4/" },
+            "ontime/faq",
+          ],
         },
         {
           label: "Ontime Cloud",
@@ -252,7 +257,6 @@ export default defineConfig({
         {
           label: "Help",
           items: [
-            "ontime/coming-from-v4",
             "additional-notes/crashes-and-corrupted-data",
             "ontime/sponsor",
             {
