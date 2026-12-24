@@ -1,60 +1,52 @@
 ---
 title: Ontime Cloud
-description: Ontime Cloud is the fastest way to run Ontime online. Compare it with the desktop app and self-hosting, and get started with your first stage.
+description: Ontime Cloud is the fastest way to run Ontime online. Start a stage, share one link with your team, and leave the server to us.
 ---
 
 import { Steps } from "@astrojs/starlight/components";
 
 Ontime Cloud is the fastest way to run Ontime online. \
-Start a stage, share the link with your team and run your show from any browser.
+Start a stage, share the link with your team and run your show from any browser. We look after the server.
 
-Ontime remains fully open-source and self-hostable. \
-You can move your projects between Cloud and local versions at any time.
+![The Stages page in the Ontime Cloud dashboard, with two running stages](../../../assets/ontime-cloud/dashboard-stages.png)
+
+## Why use Ontime Cloud
+
+- **Ready in minutes.** There is nothing to install, and no server to maintain
+- **One link for the whole production.** Each stage has its own HTTPS link. Send it out before the show, and it stays the same between sessions
+- **Work from anywhere.** Prepare the show from the office, and open the same stage at the venue
+- **Invite everyone.** There are no seat limits
+- **Share without giving up control.** Crew, clients and talent follow the show with a [read-only link](/ontime-cloud/share-links/), without a login
+- **See every room at once.** The [Overview](/ontime-cloud/overview/) puts all your running stages on one timeline
+- **Keep every show.** [Archives](/ontime-cloud/features/#archives) save a copy of your project that you can come back to
+
+It is the same Ontime you can download. Connect [Bitfocus Companion](/additional-notes/companion-module/), the [HTTP and WebSocket API](/api/) or an [AI agent](/features/mcp-server/) to your stage link, and [move your projects](/ontime-cloud/features/#move-a-project-between-local-and-cloud) in and out at any time.
 
 :::tip[Schedule a demo]
 If you have questions about workflows, we're happy to schedule a demo and give you a hands-on walkthrough. \
 [Get in touch!](mailto:mail@getontime.no)
 :::
 
-![The Stages page in the Ontime Cloud dashboard, with two running stages](../../../assets/ontime-cloud/dashboard-stages.png)
+## Compare the ways to run Ontime
 
-## Why use Ontime Cloud
-
-- You don't need to install or maintain a server
-- Each stage has its own HTTPS link. You can send it out before the show, and it stays the same between sessions
-- You can invite as many people as you need. There are no seat limits
-- Crew, clients and talent can follow the show with a [read-only link](/ontime-cloud/share-links/), without a login
-- The [Overview](/ontime-cloud/overview/) shows all your running stages on one timeline
-- [Archives](/ontime-cloud/features/#archives) save a copy of your project that you can come back to
-
-## Ontime Cloud vs the desktop app and self-hosting
-
-| | Desktop app | Self-hosted (Docker) | Ontime Cloud |
+| | Ontime Cloud | Desktop app | Self-hosted |
 | --- | --- | --- | --- |
-| Cost | Free, open source | Free, open source | Paid subscription |
-| Who runs the server | Your computer | You | Ontime |
-| Access from outside the venue | You set up the network | You set up the network | A stable HTTPS link per stage |
-| Project format | Ontime `.json` | Same | Same, [move projects](/ontime-cloud/features/#move-a-project-between-local-and-cloud) at any time |
-| Companion, HTTP and WebSocket API, MCP server | Yes | Yes | Yes, using the stage link |
-| OSC, including automation outputs | Yes | Yes | No |
-| Automation to devices on your local network | Yes | Yes | No |
-| Read-only share links, archives, Overview | No | No | Yes |
-| Team dashboard and roles | No | No | Yes |
-
-### When to run Ontime yourself
-
-Cloud stages run on the internet. Use the [desktop app or self-host with Docker](/ontime/getting-started/) when you need:
-
-- **OSC**, including OSC automation outputs. In Cloud, use the [HTTP or WebSocket API](/api/) instead.
-- [Automation](/api/automation/) outputs that reach devices only available on your local network.
-- A show that keeps running when the venue has no internet connection.
+| Best for | Teams who want Ontime online, with no server to look after | Running the show from your own computer, with or without internet | Teams who have, or want to maintain, their own infrastructure |
+| Setup | Create a stage | Install the app | Set up and maintain a server |
+| Access from outside the venue | A stable HTTPS link per stage | You set up the network | You set up the network |
+| All Ontime views, rundown and timers | Yes | Yes | Yes |
+| Integrations | Companion, HTTP, WebSocket, MCP | Companion, HTTP, WebSocket, MCP, OSC | Companion, HTTP, WebSocket, MCP, OSC |
+| Read-only share links, archives, Overview | Yes | – | – |
+| Team dashboard and roles | Yes | – | – |
+| Cost | Subscription, with no seat limits | Free, open source | Free, open source |
 
 ## Pricing
 
 Ontime Cloud is available in two plans, **PRO** and **STUDIO**, billed monthly or yearly. \
 See the [current prices](https://www.getontime.no/pricing) and [what each plan includes](/ontime-cloud/team-and-account/#plans).
 
-There is no free trial. You can [download Ontime](https://www.getontime.no/download) for free, try your workflow and move the project to Cloud later.
+Your subscription also helps fund the development of Ontime, which remains free and open source. \
+You can [download Ontime](https://www.getontime.no/download) to try your workflow, and move the project to Cloud when you are ready.
 
 ## Get started
 

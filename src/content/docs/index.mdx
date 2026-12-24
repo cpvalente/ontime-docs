@@ -35,19 +35,19 @@ head:
 
 import { CardGrid, LinkCard } from "@astrojs/starlight/components";
 
-Ontime is free, open source software for rundowns and event timers. \
-Use it to plan the show, run the timers and keep every department on time.
+Plan the show, run the timers and keep every department on the same time. \
+Ontime puts your whole production on one rundown, and gives everyone the view they need, in any browser.
 
 ![Ontime](../../assets/images/ontime-overview.png)
 
-- Build a rundown, or import it from Excel or Google Sheets
-- Run the timers by hand, or let the clock run the show in [Roll mode](/quick-tips/roll/)
-- Give directors, operators, presenters and crew a view for their role, in any browser
-- Tell the whole team about delays as they happen
-- Control Ontime with HTTP, WebSocket, OSC, Bitfocus Companion or the MCP server
+## What you can do with Ontime
 
-You can run Ontime as a desktop app on Windows, macOS or Linux, self-host it with Docker, or use Ontime Cloud. \
-Your project works in all three.
+- **Build the rundown your way.** Import it from [Excel or Google Sheets](/features/import-spreadsheet/), or [ask an AI agent](/features/mcp-server/) to make it from an agenda, an email or a script
+- **Change it once, update every screen.** Stage timers, backstage displays, signage and operator views all come from the same rundown
+- **Give every role its own view.** [Pick a view](/interface/) for show callers, operators, presenters and crew
+- **Stay ahead of delays.** The team sees [schedule changes](/quick-tips/managing-delays/) as they happen, and when the show will end
+- **Let the clock run the show.** [Roll mode](/quick-tips/roll/) follows the schedule for you
+- **Connect your other tools.** Use [Companion, vMix, automations and the API](/api/)
 
 ## Where to start
 
@@ -55,24 +55,30 @@ Your project works in all three.
   <LinkCard
     title="Getting started"
     href="/ontime/getting-started/"
-    description="Install Ontime, build your first rundown, and choose where to run it"
+    description="Go from nothing to a running timer in a few minutes"
+  />
+  <LinkCard
+    title="Ontime Cloud"
+    href="/ontime-cloud/"
+    description="Start a stage, share the link, and leave the server to us"
+  />
+  <LinkCard
+    title="Build with an AI agent"
+    href="/features/mcp-server/"
+    description="Paste your agenda and get a rundown you can run"
   />
   <LinkCard
     title="How a rundown works"
     href="/concepts/rundown/"
     description="Events, groups, milestones and delays"
   />
-  <LinkCard
-    title="Ontime Cloud"
-    href="/ontime-cloud/"
-    description="Run Ontime online, without managing a server"
-  />
-  <LinkCard
-    title="Integrations and API"
-    href="/api/"
-    description="Connect Companion, vMix, scripts and AI agents"
-  />
 </CardGrid>
+
+## Run it anywhere
+
+Ontime is free and open source. \
+Use [Ontime Cloud](/ontime-cloud/) to get online with no setup, [download the desktop app](https://www.getontime.no/download) for Windows, macOS or Linux, or [host it on your own infrastructure](/quick-tips/headless-ontime/). \
+Your project works in all three.
 
 :::tip[Have an idea?]
 Ontime is under active development, and we add features in collaboration with users. \

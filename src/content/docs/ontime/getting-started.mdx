@@ -1,31 +1,35 @@
 ---
 title: Getting started
-description: Install Ontime, build your first rundown, and choose between the desktop app, self-hosting with Docker and Ontime Cloud.
+description: Start with Ontime Cloud or the free desktop app, build your first rundown and put it on every screen.
 ---
 
-import { LinkCard, Steps } from "@astrojs/starlight/components";
+import { CardGrid, LinkCard, Steps } from "@astrojs/starlight/components";
 import { YouTube } from "@astro-community/astro-embed-youtube";
 
-## Installing Ontime
+## Open Ontime
 
-Ontime is available as a desktop app for Windows, macOS and Linux, including Raspberry Pi. You can also [self-host it with Docker](/quick-tips/headless-ontime/).
+There are two quick ways to start. Your project works in both, so you can change your mind later.
 
-Download the latest release from the [Ontime download page](https://www.getontime.no/download) and run the installer for your platform. \
-If your operating system warns you about an unsigned app, see our [notes on unsigned apps](/additional-notes/unsigned-app/).
+<CardGrid>
+  <LinkCard
+    title="Use Ontime Cloud"
+    href="/ontime-cloud/#get-started"
+    description="Nothing to install. Create a stage and share the link with your team"
+  />
+  <LinkCard
+    title="Download the desktop app"
+    href="https://www.getontime.no/download"
+    description="Free for Windows, macOS and Linux, including Raspberry Pi"
+  />
+</CardGrid>
 
 <YouTube id="0Qiy6qwoXrg" title="Ontime Tutorials: Installation" />
-
-<LinkCard
-  title="Download Ontime"
-  href="https://www.getontime.no/download"
-  description="Get the desktop app for Windows, macOS, or Linux"
-/>
 
 ## Build your first rundown
 
 <Steps>
 
-1. Open Ontime. The app opens the **Editor**, or go to `http://localhost:4001/editor` in a browser.
+1. Open the **Editor**. The desktop app opens it for you. In Cloud, click **Open Ontime** on your stage.
 
 2. In the rundown, choose **Add Event**. Give it a title and a duration. Add a few more.
 
@@ -33,22 +37,30 @@ If your operating system warns you about an unsigned app, see our [notes on unsi
 
 </Steps>
 
+Do you already have a schedule? You don't need to type it again:
+
+- [Import it](/features/import-spreadsheet/) from Excel or Google Sheets
+- [Give it to an AI agent](/features/mcp-server/), as an agenda, an email or a script
+
 Learn more in [how a rundown works](/concepts/rundown/).
+
+## Put it on every screen
+
+Ontime runs in the browser, so your team has nothing to install. \
+[Pick a view](/interface/) for each role: a stage timer for presenters, a cuesheet for departments, a schedule for backstage.
 
 ## Choose where to run Ontime
 
 | | Best for | How to start |
 | --- | --- | --- |
-| **Desktop app** | Rehearsals, touring shows and show-site operation on a local network | [Download Ontime](https://www.getontime.no/download) |
-| **Docker or self-hosted** | Venues, servers and media machines managed by your team | [Self-host with Docker](/quick-tips/headless-ontime/) |
-| **Ontime Cloud** | Remote preparation and hosted access, without managing infrastructure | [Ontime Cloud](/ontime-cloud/) |
+| **Ontime Cloud** | Teams who want Ontime online and ready to share, with no server to look after | [Ontime Cloud](/ontime-cloud/) |
+| **Desktop app** | Running the show from your own computer, with or without internet | [Download Ontime](https://www.getontime.no/download) |
+| **Self-hosted** | Teams who have, or want to maintain, their own infrastructure | [Self-host with Docker](/quick-tips/headless-ontime/) |
 
-All three use the same project format, so you can [move a project](/quick-tips/import-export/) between them at any time.
+All three run the same Ontime and use the same project format. You can [move a project](/quick-tips/import-export/) between them at any time.
 
-## Next steps
+## Need a hand?
 
-- [Make your network ready](/additional-notes/network-and-security/) so other devices can open Ontime views.
-- [Import your existing rundown](/features/import-spreadsheet/) from Excel or Google Sheets.
-- [Pick the views](/interface/) for your operators, presenters and crew.
-
-Have a question? Check the [Ontime FAQ](/ontime/faq/).
+- [Connect other devices](/additional-notes/network-and-security/) to the desktop app
+- [Open the app](/additional-notes/unsigned-app/) if your operating system shows a warning
+- [Ontime FAQ](/ontime/faq/)
