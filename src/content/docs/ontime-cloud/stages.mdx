@@ -5,16 +5,16 @@ description: Create, start, stop and delete Ontime Cloud stages. Each stage is a
 
 import { Steps } from "@astrojs/starlight/components";
 
-A stage is a full Ontime instance, hosted for you. Each stage has its own project, link, password and timezone. \
-The link stays the same when you stop and start the stage, so you can send it out before the show and shut the stage down between sessions.
+Each stage is a separate Ontime, with its own project, link, password and timezone. \
+The link stays the same when you stop and start the stage. You can send it out before the show and stop the stage between sessions.
 
 You manage stages from the **Stages** page of the dashboard. Every member of your team can manage stages.
 
 ![The Stages page in the Ontime Cloud dashboard, with stage cards and the Create Stage button](../../../assets/ontime-cloud/dashboard-stages.png)
 
-## The life of a stage
+## Stage lifecycle
 
-| Step | What happens |
+| Action | What happens |
 | --- | --- |
 | **Create** | Reserves a permanent link and starts the stage on the latest Ontime version |
 | **Run** | Open the stage and run your show, as you would with local Ontime |
@@ -37,7 +37,7 @@ You manage stages from the **Stages** page of the dashboard. Every member of you
 
 </Steps>
 
-The stage starts straight away. When it is ready, the card shows a **Running** badge and the stage link under **Quick Access**. \
+When the stage is ready, the card shows a **Running** badge and the stage link under **Quick Access**. \
 To start from a saved show, [upload a project](/ontime-cloud/features/#upload-a-project-to-a-stage) or [create a stage from an archive](/ontime-cloud/features/#create-a-stage-from-an-archive).
 
 If **Create Stage** is disabled, all the stages in your [plan](/ontime-cloud/team-and-account/#plans) are in use. Stopped stages count too.
@@ -78,7 +78,8 @@ We recommend stopping stages that you are not using, to prevent unwanted access 
 
 ## Save versions of your show
 
-Create an **archive** before a rehearsal, between show days or after the event. An archive is a snapshot of the stage's project that stays in Cloud even after you delete the stage.
+Create an **archive** before a rehearsal, between show days or after the event. \
+You can come back to that version at any time, even after you delete the stage.
 
 With the stage running, open **More actions** and choose **Create archive**. \
 You can open, download, [share](/ontime-cloud/share-links/#share-an-archive) or start a new stage from an archive. See [Archives](/ontime-cloud/features/#archives).
@@ -95,7 +96,7 @@ Only stopped stages can be deleted.
 
 </Steps>
 
-Deleting is permanent. It removes the stage, its project and its share links, and releases its link. Archives you captured from the stage are kept. \
+Deleting is permanent. It removes the stage, its project and its share links, and releases its link. Archives of the stage are kept. \
 To keep a copy, [download the project](/ontime-cloud/features/#download-a-project) or create an archive first.
 
 ## Next steps

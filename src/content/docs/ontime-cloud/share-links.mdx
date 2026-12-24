@@ -3,27 +3,17 @@ title: Share links
 description: Share a read-only rundown or timeline link with crew, clients and talent. No login needed, with an optional password and expiry. Sharing in Ontime Cloud.
 ---
 
-import { Card, CardGrid, Steps } from "@astrojs/starlight/components";
+import { Steps } from "@astrojs/starlight/components";
 
 Give crew, clients, talent or a lobby screen a **read-only link** to your show. \
-They follow along in any browser, without an Ontime account and without access to your stage.
+They can follow it in any browser, without an account or access to your stage.
 
 ![A shared live rundown, as viewers see it](../../../assets/ontime-cloud/share-viewer-stage.png)
 
-<CardGrid>
-  <Card title="Read-only" icon="seti:lock">
-    Viewers can follow the show but never change it.
-  </Card>
-  <Card title="No login" icon="approve-check">
-    Guests open the link in any browser. Nobody needs to sign up.
-  </Card>
-  <Card title="Optional password" icon="seti:pipeline">
-    Each link can have its own password, separate from the stage password.
-  </Card>
-  <Card title="Optional expiry" icon="seti:clock">
-    Live links can stop working after 1, 7 or 30 days, or never expire.
-  </Card>
-</CardGrid>
+- Viewers cannot change your show
+- Viewers do not need to sign up
+- Each link can have its own password
+- Live links can expire after 1, 7 or 30 days
 
 ## Choose the right share
 
@@ -36,12 +26,12 @@ They follow along in any browser, without an Ontime account and without access t
 | Send a client the final rundown for sign-off | Archive share |
 | Keep a rundown available after you stop or delete the stage | Archive share |
 
-- **Rundown** and **Overview** shares are **live**: they follow the show as it runs, and need the stage to be running.
-- **Archive** shares are **frozen**: they show an [archive](/ontime-cloud/features/#archives) exactly as it was captured, and keep working after the stage is stopped or deleted.
+- **Rundown** and **Overview** shares are live. They follow the show while the stage is running.
+- **Archive** shares show an [archive](/ontime-cloud/features/#archives) as it was saved. They keep working after you stop or delete the stage.
 
-:::tip[Combine them]
-Capture an archive before you edit a rundown someone has approved. \
-Share the archive for reference, and keep a live share for the people who need to see changes as they happen.
+:::tip[Approved rundowns]
+Create an archive before you edit a rundown that someone has approved. \
+Share the archive as the reference, and send a live link to those who need to see the changes.
 :::
 
 ## Share a rundown
@@ -65,7 +55,7 @@ Stages with at least one rundown share show a **Shared** badge on the dashboard.
 
 ## Share a timeline of several stages
 
-An overview share is a live, read-only copy of the [Overview](/ontime-cloud/overview/): several running stages side by side, with a wall clock.
+An overview share is a read-only [Overview](/ontime-cloud/overview/). It shows several running stages on one timeline, with a wall clock.
 
 <Steps>
 
@@ -107,10 +97,11 @@ Manage every link from the **Shares** page. It has a tab for each type: **Overvi
 - **Delete** a live link to revoke it straight away.
 - For an archive, choose **Edit share** in its menu on **Archives**. **Reset link** gives it a new link, and **Stop sharing** removes it.
 
-Remember to send the password along with a protected link. See [What viewers see](/ontime-cloud/features/#what-share-viewers-see) for expired, deleted and offline links.
+If a link has a password, remember to send that too. See [What viewers see](/ontime-cloud/features/#what-share-viewers-see) for expired, deleted and offline links.
 
-:::note[Live, but not instant]
-Live shares update about once a minute. Use them to follow a running order, not as a replacement for second-by-second views like the [Operator](/interface/production/operator/) or a [stage timer](/interface/automated/stage-timer/).
+:::note[Update rate]
+Live shares update about once a minute. \
+If you need timing to the second, use the [Operator](/interface/production/operator/) or a [stage timer](/interface/automated/stage-timer/).
 :::
 
 ## Next steps
