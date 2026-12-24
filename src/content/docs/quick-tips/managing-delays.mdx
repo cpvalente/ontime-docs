@@ -4,13 +4,13 @@ description: Manage delays in a live Ontime rundown with added time, scheduled d
 ---
 
 In live environments, things don't always go as scheduled. \
-Ontime gives you four tools to manage delays and keep the team informed:
+Ontime provides tools to manage delays and keep the team informed.
 
 | Tool | Use it when | Changes the schedule? |
 | :--- | :--- | :--- |
 | [Added time](#added-time) | The current event needs more or less time | No |
-| [Scheduled delay](#scheduled-delays) | You want to tell everyone the rest of the show moves | No, until you apply it |
-| [Expected time](#expected-time) | You want to know when upcoming events will really start | No, Ontime calculates it |
+| [Scheduled delay](#scheduled-delays) | You want to tell the team that the next events move | No, until you apply it |
+| [Expected time](#expected-time) | You want to know when the next events will start | No, Ontime calculates it |
 | [Offset](#offset) | You want to know how far ahead or behind you are | No, Ontime calculates it |
 
 ![Delay tools in the rundown](../../../assets/screenshots/features/rundown__delay-management.png)
@@ -22,19 +22,19 @@ It changes the event's expected end and the offset, but not the rundown schedule
 
 ## Scheduled delays
 
-A scheduled delay tells the team that everything after it moves, for example "doors open 10 minutes late". \
-It sits on top of the schedule, so the original times stay visible. Every view shows it.
+Use a scheduled delay to tell the team about a change, for example "doors open 10 minutes late". \
+All views show the delay, and the planned times stay visible.
 
-- A delay carries on through the rundown until a gap in the schedule is big enough to absorb it.
-- When you are sure, **apply** the delay to make it part of the schedule. Ontime then stops treating it as a deviation.
+- The delay moves all the events after it, until a gap in the schedule is big enough to absorb it.
+- You can **apply** the delay to make it part of the schedule.
 
 ## Expected time
 
-Expected times show when each upcoming event will really start, based on the current offset and scheduled delays.
+Expected times show when each event is likely to start, based on the current offset and scheduled delays.
 
 ## Offset
 
-The offset is how far the show has drifted from the schedule. It is positive (`+`) when you run late and negative (`-`) when you run early. \
+The offset shows how far ahead or behind schedule you are. It is positive (`+`) when you run late and negative (`-`) when you run early. \
 Choose how Ontime calculates it with the **Absolute** and **Relative** toggle in the rundown header.
 
 | Mode | Compares | Use it for |
@@ -42,7 +42,7 @@ Choose how Ontime calculates it with the **Absolute** and **Relative** toggle in
 | **Absolute** (default) | The current time with the scheduled times | Shows with a fixed start time |
 | **Relative** | Elapsed time with the time since the rundown actually started | Rehearsals, recordings, and rundowns that start at `00:00:00` |
 
-In absolute mode, a rundown that starts at `00:00:00` is read as midnight, so it shows a large offset straight away. Relative mode avoids this.
+If your rundown starts at `00:00:00`, use relative mode. In absolute mode, Ontime reads this as midnight and shows a large offset.
 
 ### Example
 
@@ -52,5 +52,5 @@ The rundown is scheduled to start at 09:00, with Event A from 09:00 to 10:00. Yo
 - If Event A is set to **Count to End**, it still ends at 10:00, so there is no offset. If it runs past 10:00, the overtime becomes the offset.
 
 :::tip[Hard deadlines]
-**Count to End** timers, set in the event editor, always count down to their scheduled end, whenever they start. Use them for fixed deadlines such as a broadcast start or a crew cut-off.
+**Count to End** timers, set in the event editor, always count down to their scheduled end, even if they start late. Use them for fixed deadlines such as a broadcast start or a crew cut-off.
 :::
