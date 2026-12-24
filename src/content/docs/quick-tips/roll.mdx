@@ -29,3 +29,29 @@ If we go from manual playback to Roll mode, the playback will continue as is. \
 There are a few edge cases to consider:
 - Roll is disabled if the current event is in overtime
 - Roll will maintain the current offset when considering event end / start times. You would need to manage the offset manually
+
+## What changes in v5
+
+:::caution[Still in testing]
+This section describes [Ontime v5](/ontime/coming-from-v4/), which is not released yet. Details may change before the release.
+:::
+
+In v5, you can use Roll with delays, keep going after a late event, and run rundowns over several days.
+
+- Roll goes by the clock. It starts the event that should be on now, or counts down to the next one.
+- Events without a duration are skipped. Roll needs at least one event with a duration.
+- An event that starts at or before the time of the event above it is on the next day. The editor shows the days in the rundown.
+- When the last event finishes, the rundown runs again. A rundown that fits in a day runs every day. A longer rundown, such as a three-day conference, starts again on the next day its first event comes after the last end.
+- If Ontime restarts, or the computer clock changes, Roll continues from the right place. It does not repeat the automations of the event that was running, and it logs any events it missed.
+
+### Delays and running late in v5
+- Events start at their delayed time, and the offset is measured from it.
+- Every event plays its full duration. If one runs late, the next one starts when it finishes, and the offset shows how late you are.
+- If there is a long enough gap in the schedule, Roll is back on time after it.
+- A count to end event always ends at its end time. If the event before it finishes after that, Roll skips it and logs it as missed.
+
+### Moving between manual playback and Roll in v5
+- Going from Play to Roll keeps the current event, with its progress, added time and offset. A paused event resumes. Roll moves on when the event finishes.
+- Going from Roll to Play keeps the event running. When it finishes, Ontime follows its end action.
+- Going from Stop to Roll goes by the clock. To roll from another event, start it with Play, then switch to Roll.
+- Roll is disabled if the current event is in overtime.
