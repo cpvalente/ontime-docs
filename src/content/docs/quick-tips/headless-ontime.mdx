@@ -5,14 +5,10 @@ description: Run Ontime on your own infrastructure with Docker or NPM, on a serv
 
 import { Steps } from "@astrojs/starlight/components";
 
-Self-hosting is for teams who have, or want to maintain, their own infrastructure. \
-You get the full Ontime on a server, a venue machine or a Raspberry Pi, and you decide how it is set up, updated and backed up.
+Run the full Ontime on your own server, venue machine or Raspberry Pi. \
+You decide how it is set up, updated and backed up.
 
 When it is running, open `http://<ip-address>:4001/editor` from any device on the network.
-
-:::tip[Rather not manage a server?]
-[Ontime Cloud](/ontime-cloud/) runs the same Ontime for you, and your project works in both.
-:::
 
 ## Run Ontime with Docker
 
@@ -91,3 +87,7 @@ See the guides for [NGINX](https://nginx.org/en/docs/http/websocket.html) and [S
 ### The clock shows the wrong time
 
 Set `TZ` in `compose.yaml` to your timezone, then restart the container.
+
+:::note[Hosted option]
+If you would rather not manage a server, [Ontime Cloud](/ontime-cloud/) hosts the same Ontime. Your project works in both.
+:::
