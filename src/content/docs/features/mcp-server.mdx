@@ -1,39 +1,90 @@
 ---
-title: MCP Server
-description: Connect AI agents to Ontime's MCP server to build, edit and audit production rundowns, including from unstructured notes and spreadsheets.
+title: Build a rundown with an AI agent (MCP)
+description: Use Ontime's MCP server to build, edit and check your rundown with an AI agent, starting from an agenda, an email, a script or a spreadsheet.
 ---
 
 import { Steps } from "@astrojs/starlight/components";
 
-Ontime exposes an MCP server over Streamable HTTP.
+Paste your agenda, and get a rundown you can run. \
+Ontime has an MCP server, so your AI agent can build, edit and check the rundown with you.
 
-### What the MCP server does
+The agent knows how Ontime works. It groups the sessions, names the cues, picks the colours and keeps the technical details in custom fields. You review the result in the [Editor](/interface/production/app-editor/), like any other rundown.
 
-The MCP server is guided to understand Ontime rundowns, so a connected agent can build and maintain them for you rather than just read data. \
-Point it at unstructured material — a pasted agenda, an email, a script, or a spreadsheet — and it will turn it into a clean, readable rundown, following Ontime's conventions for grouping, colours, cue naming and keeping tech detail in custom fields rather than titles.
+## What you can ask
 
-From there the agent can edit, restructure and audit the rundown: creating and grouping events, filling custom fields, reordering entries, and flagging schedule gaps, overlaps or automation risks.
+### Build the rundown
 
-:::note
-The MCP server has no transport controls. \
-It can build and tidy your rundown but cannot start, stop or advance the timers, so it stays useful while planning without any risk to a live show.
+Give the agent what you have: an agenda, an email, a script or a spreadsheet.
+
+- "Here is our agenda. Turn it into a rundown with a group per session."
+- "Add a Camera field and fill it in for the panels."
+- "Add a five minute changeover between the bands."
+
+### Change it
+
+- "The client sent a new agenda. Apply only what changed."
+- "Colour all keynotes blue and skip the breaks."
+- "Make a rehearsal copy of this rundown."
+
+### Check it before the show
+
+- "Are there gaps or overlaps in the schedule?"
+- "Which events are missing a cue?"
+
+:::note[You run the show]
+The agent can help you build and audit rundowns, also at show time. \
+To keep your show safe, it has no playback controls, and it is told to ask you before it changes a rundown that is running.
 :::
 
-:::tip[TLDR: Connecting to MCP server step-by-step]
-Connecting to Ontime's MCP is just like any other server. \
-Your agent will be able to help you through the process if necessary.
+## Coming in v5
+
+In [Ontime v5](/ontime/coming-from-v4/), the agent stays useful after the rundown is ready. Details may change before the release.
+
+### Follow the show
+
+- "Are we on time, and when will we finish?"
+- "If I drop the second interview, when do we end?"
+- "How long until the next flagged event?"
+
+Asking what would happen does not change the rundown.
+
+### Set up screens
+
+- "Set up links for the speaker timer, backstage and two camera operators."
+- "Make the timer match our brand colours."
+- "Build a green room screen and upload it."
+
+### Report after the show
+
+- "Which sessions ran over, and by how much?"
+- "Suggest better durations for next year."
+
+### Stay in control on air
+
+While a show is loaded or running, Ontime refuses changes that would show on air, such as editing the live event. The agent explains what would change, and is told to try again only if you agree.
+
+To be sure that nothing changes during a show, connect the agent with a **read-only link**. It can answer questions, but cannot edit anything. The link is available when Ontime has a session password and a separate read password.
+
+## Connect your agent
+
+It works with any AI agent that supports MCP, on [Ontime Cloud](/ontime-cloud/) and on your own computer.
 
 <Steps>
-  1. In the editor page, navigate to `Settings` -> `MCP Server`
-  2. Copy the `Client configuration snippet` and add it to the agent settings along with the other MCP servers.\
-  If your server is behind a password, the link will contain a pre-signed token.
+
+1. In the Editor, go to `Settings` -> `MCP Server`. In v5, it is in `Settings` -> `Integrations` -> `MCP server`.
+
+2. Copy the `Client configuration snippet` and add it to the agent settings, along with the other MCP servers. \
+   If your server is behind a password, the link will contain a pre-signed token.
+
+3. Ask the agent to read your rundown, to check that it is connected.
+
 </Steps>
 
+A Cloud stage is already online, so agents that run in the browser can reach it too.
 
-**Quick check**\
-The server should respond to MCP initialization requests at `/mcp`.\
-A plain browser `GET` request will return `405 Method not allowed`, which is expected.
-:::
+## Connection details
+
+Ontime exposes the MCP server over Streamable HTTP.
 
 ### Endpoint
 
@@ -43,13 +94,15 @@ The default endpoint for connecting to the server is:
 https://cloud.getontime.no/<stage>/mcp
 ```
 
-while for local installs the default would be
+For an [Ontime Cloud](/ontime-cloud/) stage, add `/mcp` to the stage link shown in the dashboard. For local installs the default would be
 
 ```bash
 http://localhost:4001/mcp
 ```
 
 If Ontime is running on another host or port, replace `localhost:4001` with that address.
+
+Opening the endpoint in a browser returns `405 Method not allowed`, which is expected.
 
 ### Authentication
 

@@ -1,64 +1,67 @@
 ---
 title: Getting started
-description: Build your first Ontime rundown in five minutes, then choose local, self-hosted, or Cloud deployment.
+description: Start with Ontime Cloud or the free desktop app, build your first rundown and put it on every screen.
 ---
 
-import { LinkCard, CardGrid } from "@astrojs/starlight/components";
+import { CardGrid, LinkCard, Steps } from "@astrojs/starlight/components";
 import { YouTube } from "@astro-community/astro-embed-youtube";
 
-## Build your first rundown in five minutes
+## Open Ontime
 
-Start with a rundown on screen: add a few events, group related segments, and set their durations. Ontime uses that plan for cues, schedules, and timers when the show starts.
-
-Ontime is free and open source, and self-hostable. Run it on your machine or production network first; Cloud is available when you do not want to manage the infrastructure yourself.
+There are two quick ways to start. The difference is who runs Ontime: you, or us. \
+Your project works in both, so you can change your mind later.
 
 <CardGrid>
   <LinkCard
-    title="Learn more about Ontime"
-    href="/ontime/"
-    description="Explore what Ontime can do for your production"
+    title="Download the desktop app"
+    href="https://www.getontime.no/download"
+    description="You run it on your own computer. Free, with no account. For Windows, macOS and Linux, including Raspberry Pi"
   />
   <LinkCard
-    title="How a rundown works"
-    href="/concepts/rundown/"
-    description="Understand events, groups, milestones, and timers"
+    title="Use Ontime Cloud"
+    href="/ontime-cloud/#get-started"
+    description="We run it online for your team. A subscription, with nothing to install"
   />
 </CardGrid>
 
-## Installing Ontime
-
-Ontime is available as a desktop app for Windows, macOS, and Linux, or as a Docker image you can self-host on your own server.
-
-Download the latest release from the [Ontime download page](https://www.getontime.no/download) and run the installer for your platform. \
-If your operating system warns you about an unsigned app, see our [notes on unsigned apps](/additional-notes/unsigned-app/).
-
 <YouTube id="0Qiy6qwoXrg" title="Ontime Tutorials: Installation" />
 
-<LinkCard
-  title="Download Ontime"
-  href="https://www.getontime.no/download"
-  description="Get the desktop app for Windows, macOS, or Linux"
-/>
+## Build your first rundown
+
+<Steps>
+
+1. Open the **Editor**. The desktop app opens it for you. In Cloud, click **Open Ontime** on your stage.
+
+2. In the rundown, choose **Add Event**. Give it a title and a duration. Add a few more.
+
+3. Press **Start** to run the first event. Press **Next** to move on.
+
+</Steps>
+
+Do you already have a schedule? You don't need to type it again:
+
+- [Import it](/features/import-spreadsheet/) from Excel or Google Sheets
+- [Give it to an AI agent](/features/mcp-server/), as an agenda, an email or a script
+
+Learn more in [how a rundown works](/concepts/rundown/).
+
+## Put it on every screen
+
+Ontime runs in the browser, so your team has nothing to install. \
+[Pick a view](/interface/) for each role: a stage timer for presenters, a cuesheet for departments, a schedule for backstage.
 
 ## Choose where to run Ontime
 
-You can move project data between local, self-hosted, and Cloud workflows.
+| | Best for | Cost | How to start |
+| --- | --- | --- | --- |
+| **Ontime Cloud** | Teams who want Ontime online and ready to share, with no server to look after | Subscription, with an account | [Ontime Cloud](/ontime-cloud/) |
+| **Desktop app** | Running the show from your own computer, with or without internet | Free, no account | [Download Ontime](https://www.getontime.no/download) |
+| **Self-hosted** | Teams who have, or want to maintain, their own infrastructure | Free, no account | [Self-host with Docker](/quick-tips/headless-ontime/) |
 
-**Desktop or local network** is useful for rehearsals, touring shows, and show-site operation.
+All three run the same Ontime and use the same project format. You can [move a project](/quick-tips/import-export/) between them at any time.
 
-**Docker or self-hosted** is useful for venues, servers, and media machines managed by your team.
+## Need a hand?
 
-**Ontime Cloud** is an alternative for remote preparation and hosted access when you do not want to manage infrastructure.
-
-## Use Ontime Cloud when hosted access helps
-
-Ontime Cloud runs Ontime online without installing or managing infrastructure yourself. \
-It uses the same Ontime project format as local deployments, so your data is yours and remains portable between Cloud, local, and self-hosted versions.
-
-It is useful when you want to collaborate without setting up a network, or need Ontime available before your production network exists.
-
-<LinkCard
-  title="Ontime Cloud"
-  href="/ontime-cloud/"
-  description="See plans and learn how to get started with Ontime Cloud"
-/>
+- [Connect other devices](/additional-notes/network-and-security/) to the desktop app
+- [Open the app](/additional-notes/unsigned-app/) if your operating system shows a warning
+- [Ontime FAQ](/ontime/faq/)
