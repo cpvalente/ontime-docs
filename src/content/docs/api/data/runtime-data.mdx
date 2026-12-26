@@ -32,7 +32,7 @@ Events have the fields described in [event data](/api/data/event-data/).
 All times are in milliseconds from midnight.
 :::
 
-### ontime-clock
+### clock
 Contains the server wall clock time.
 ```ts
 {
@@ -40,25 +40,26 @@ Contains the server wall clock time.
 }
 ````
 
-### ontime-timer
+### timer
 Contains data related to the application timer
 ```ts
 {
   addedTime: number                                         // time added / removed by user
-  current: number | null                                    // running countdown
-  duration: null                                            // duration of loaded event
-  elapsed: null                                             // elapsed time in current timer
-  playback: 'play' | 'pause' | 'armed' | 'stop' | 'roll'    // playback state
-  startedAt: number | null                                  // time when current timer was started
-  expectedFinish: number | null                             // time when current timer is expected to finish
-  finishedAt: number | null                                 // time when current timer reached 0
+  current: number | null                                    // running countdown
+  duration: number | null                                   // duration of loaded event
+  elapsed: number | null                                   // elapsed time in current timer
+  playback: 'play' | 'pause' | 'armed' | 'stop' | 'roll'    // playback state
+  startedAt: number | null                                  // time when current timer was started
+  expectedFinish: number | null                             // time when current timer is expected to finish
+  phase: 'none' | 'default' | 'warning' | 'danger' | 'overtime' | 'pending'   // phase of the timer, pending is waiting in roll mode
+  secondaryTimer: number | null                             // time to the start of the event, in roll mode
 }
 ````
 
-### ontime-message
+### message
 Data related to message feature. It contains two message objects:
-Corresponding to the visibility of messages to the [stage timer view](/interface/automated/stage-timer).
-and [secondary messages](/features/secondary-message) (also displayed in the stage timer view).
+Corresponding to the visibility of messages to the [stage timer view](/interface/automated/stage-timer/).
+and [secondary messages](/features/secondary-message/) (also displayed in the stage timer view).
 
 ```ts
 timer: {
@@ -71,42 +72,41 @@ timer: {
 secondary: string
 ````
 
-### ontime-rundown
+### rundown
 Contains data related to the application rundown.
 ```ts
 {
   numEvents: number                                             // number of events in rundown
-  selectedEventIndex: number | null                             // index of selected event
+  selectedEventIndex: number | null                             // index of selected event
   plannedStart: number                                          // schedule start time
-  plannedEnd: number | null                                     // schedule end time
-  actualStart: number | null                                    // actual start time of rundown
-  currentDay: number | null                                     // internally used to calculate day offsets
-  actualGroupStart: number | null                               // actual start time of the current group
-  offset: number | null                                         // difference between current runtime and schedule
-  expectedEnd: number | null                                    // time for expected end
+  plannedEnd: number | null                                     // schedule end time
+  actualStart: number | null                                    // actual start time of rundown
+  currentDay: number | null                                     // internally used to calculate day offsets
+  actualGroupStart: number | null                               // actual start time of the current group
 }
 ````
 
-### ontime-offset
+### offset
 Contains data related to the application offset.
 ```ts
 {
   absolute: number                                              // accounts for planned times
   relative: number                                              // only counts for generated offset since start
   mode: 'absolute' | 'relative'                                 // currently selected offset mode
-  expectedGroupEnd: number | null                               // expected end time of the current group
-  expectedRundownEnd: number | null                             // expected end time of the rundown
-  expectedFlagStart: number | null                              // expected start time of the next flagged event
+  expectedGroupEnd: number | null                               // expected end time of the current group
+  expectedRundownEnd: number | null                             // expected end time of the rundown
+  expectedFlagStart: number | null                              // expected start time of the next flagged event
 }
 ````
 
-### ontime-auxtimer1 (2 and 3)
-Contains data related to the [auxiliary timer](/features/aux-timer).
+### auxtimer1, auxtimer2 and auxtimer3
+Contains data related to the [auxiliary timer](/features/aux-timer/).
 ```ts
 {
   duration: number                                              // total duration of auxiliary timer
   current: number                                               // current value
-  playback: 'play' | 'pause' | 'stop'                           // playback state
-  direction: 'count-down' | 'count-up'                          // counting direction
+  playback: 'start' | 'pause' | 'stop'                          // playback state
+  direction: 'count-down' | 'count-up'                          // counting direction
+  name: string                                                  // name given to the timer, empty if unnamed
 }
 ````

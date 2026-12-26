@@ -14,7 +14,7 @@ Turn OSC input on in `Editor` -> `Settings` -> `Automation`. By default, Ontime 
 - Some actions take an argument, such as a cue or a duration. Others take none.
 - OSC is one way. To get feedback, send data back from Ontime with [automation outputs](/api/automation/).
 - Check what Ontime receives in `Editor` -> `Settings` -> `Network` -> `Event log`.
-- OSC is made for local networks. With Ontime Cloud, use the [HTTP](/api/protocols/http/) or [WebSocket](/api/protocols/websockets/) API.
+- OSC is not available in Ontime Cloud. [Bitfocus Companion](/additional-notes/companion-module/) works there with full control of Ontime, and so do the [HTTP](/api/protocols/http/) and [WebSocket](/api/protocols/websockets/) APIs.
 
 ## Playback
 
@@ -51,7 +51,8 @@ Put the field in the address and the new value in the argument. See the [fields 
 
 ## Messages
 
-Control the messages on the [stage timer](/interface/automated/stage-timer/) view.
+Control the messages on the [stage timer](/interface/automated/stage-timer/) view. \
+Setting a text does not show it. To show the timer message, also send `visible true`. To show the secondary message, also send `secondarySource secondary`.
 
 | Action | Address and argument |
 | :--- | :--- |

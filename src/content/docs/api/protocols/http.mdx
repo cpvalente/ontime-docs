@@ -12,7 +12,7 @@ GET http://<ip-address>:<port>/api/<action>
 
 - On Ontime Cloud, use your stage link instead of `<ip-address>:<port>`.
 - Encode spaces and special characters in values, eg. `New%20title`.
-- A successful request returns status `202` and `{"payload":"success"}`, unless the tables below say otherwise.
+- A successful request to `/api` returns status `202`, with the result in `payload`. This is `{"payload":"success"}`, unless the sections below say otherwise.
 
 ## Read state
 
@@ -78,7 +78,8 @@ GET http://<ip-address>:<port>/api/change/<event-id>?title=Keynote&cue=12
 
 ## Messages
 
-Control the messages on the [stage timer](/interface/automated/stage-timer/) view.
+Control the messages on the [stage timer](/interface/automated/stage-timer/) view. \
+Setting a text does not show it. To show the timer message, also send `visible=true`. To show the secondary message, also send `secondarySource=secondary`.
 
 | Action | Request |
 | :--- | :--- |
@@ -95,13 +96,15 @@ Message requests return the current message state:
 
 ```json
 {
-  "secondary": "new text",
-  "timer": {
-    "text": "",
-    "visible": true,
-    "blink": false,
-    "blackout": false,
-    "secondarySource": "secondary"
+  "payload": {
+    "secondary": "new text",
+    "timer": {
+      "text": "",
+      "visible": true,
+      "blink": false,
+      "blackout": false,
+      "secondarySource": "secondary"
+    }
   }
 }
 ```

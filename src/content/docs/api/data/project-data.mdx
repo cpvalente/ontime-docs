@@ -55,7 +55,7 @@ POST <localhost:4001>/data/rundown/:rundownId/entry
 
 **Request Body**
 
-The endpoint expect the properties of [Ontime Event](/api/data/event-data). All properties are optional.
+The endpoint expect the properties of [Ontime Event](/api/data/event-data/). All properties are optional.
 
 Additionally you can send an after property with the ID of the event after which the element should be added. \
 If this property is not provided, the event is appended to the end of the rundown.
@@ -85,7 +85,7 @@ PUT <localhost:4001>/data/rundown/:rundownId/:entryId
 
 **Request Body**
 
-The endpoint expect a patch object that includes an event ID and any of the properties of [Ontime Event](/api/data/event-data).
+The endpoint expect a patch object that includes an event ID and any of the properties of [Ontime Event](/api/data/event-data/).
 
 All properties are optional.
 

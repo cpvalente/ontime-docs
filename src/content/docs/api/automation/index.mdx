@@ -12,7 +12,7 @@ Set it up in `Editor` -> `Settings` -> `Automation`. It has two parts:
 
 ## Create an automation
 
-An automation can send OSC messages, HTTP requests, or Ontime actions such as controlling an [auxiliary timer](/features/aux-timer/). \
+An automation can send OSC messages, HTTP requests, or Ontime actions such as controlling an [auxiliary timer](/features/aux-timer/). On Ontime Cloud, use HTTP requests or Ontime actions, as OSC is not available. \
 Add filters to send only when a condition is true.
 
 ![Creating an automation in the settings](../../../../assets/screenshots/editor/settings/automation__create-automation.png)
@@ -38,6 +38,8 @@ Here, the trigger runs the automation when an event starts.
 | **On Timer Update** | Every second while a timer is running |
 | **Every second** | Every second, whether or not a timer is running |
 
+<span id="using-variables-in-automation"></span>
+
 ## Put Ontime data in a message
 
 Write `{{...}}` around a variable, and Ontime replaces it with the current value when the message is sent.
@@ -59,7 +61,7 @@ Write `{{...}}` around a variable, and Ontime replaces it with the current value
 | `{{auxtimer1.current}}` | Value of auxiliary timer 1, in milliseconds |
 
 Any field in the [runtime data](/api/data/runtime-data/) works. Join the names with dots, as in the examples. \
-To see the live values, load an event and open `http://<ip-address>:<port>/api/poll` in a browser.
+To see the live values, load an event and open `http://<ip-address>:<port>/api/poll` in a browser. The names start after `payload`.
 
 ### Human-readable times
 
@@ -74,4 +76,4 @@ Runtime data is in milliseconds. For times people will read, use these variables
 | `{{human.startedAt}}` | When the current timer started |
 | `{{human.expectedEnd}}` | When the current event is expected to finish |
 
-Timer values are `null` when no event is loaded.
+When no event is loaded, these timer values show zero. The values in milliseconds are `null`.
