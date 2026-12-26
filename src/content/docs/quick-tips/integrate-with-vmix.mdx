@@ -4,7 +4,7 @@ description: Integrate Ontime with vMix using HTTP control and automation to syn
 ---
 
 ## Control Ontime from vMix
-The most straightforward way to get Ontime synced with vMix is by using Ontime's [HTTP API](/api/protocols/http), which provides easy access to the apps playback functions.
+The most straightforward way to get Ontime synced with vMix is by using Ontime's [HTTP API](/api/protocols/http/), which provides easy access to the apps playback functions.
 
 Adapting from [this vMix forum post](https://forums.vmix.com/posts/t7079-http-command-midi), a workflow would look like:
 - Go to `Settings` -> `Scripting` and click `Add`
@@ -19,7 +19,7 @@ Dim response = client.GetResponse()
 :::note
 If copying this code, remember to change `192.168.1.10:4001` to the IP address and port of the machine running Ontime, and `4b044` to the ID of your event. You can find the ID in the Ontime interface.
 
-More information on the endpoints available in the [documentation for the HTTP API](/api/protocols/http).
+More information on the endpoints available in the [documentation for the HTTP API](/api/protocols/http/).
 :::
 
 From here, you should be able to add the script as needed. \
@@ -27,7 +27,7 @@ Please follow vMix documentation for the next steps.
 
 ## Control vMix from Ontime
 
-You can leverage the [automation feature](/api/automation) to send HTTP data from Ontime to set parameters in vMix.
+You can leverage the [automation feature](/api/automation/) to send HTTP data from Ontime to set parameters in vMix.
 
 The example below will set a **Headline text** property to the title of the current event every time one is loaded.
 - Navigate to the Automation Settings at `Editor` -> `Settings` -> `Automation`
