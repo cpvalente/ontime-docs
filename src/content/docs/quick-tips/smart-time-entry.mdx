@@ -59,3 +59,14 @@ These shortcuts are available in all the time inputs.
 | `2.2.2` `2 2 2` `2:2:2` `2,2,2`         | `02:02:02`                                              | Leading zeros are not necessary                                                                                                          |
 | `10:` or `:10`                          | `10:00:00` or `00:10:00`                                | Separators can be used to indicate where zero is omitted                                                                                 |
 | `123456`                                | `12:34:56`                                              | Enter a full time-tag without separators (`hhmmss`; Note that you need six digits for this, otherwise it will be interpreted as minutes) |
+
+## What changes in v5
+
+:::caution[Still in testing]
+This section describes [Ontime v5](/ontime/coming-from-v4/), which is not released yet. Details may change before the release.
+:::
+
+- `p` and a leading `+`, such as `+10m10s`, no longer work. To start an event when the previous one ends, clear its start time. This [links the start](#link-start). Delays still use `+` and `-`.
+- Ontime does not save text that is not a time. The field tells you, and keeps its old value.
+- A new time is saved when you press `Tab` or `Enter`, or click away. `Escape` cancels.
+- Typing a new end or duration also locks it. A note under the field tells you when this changes the time strategy.
