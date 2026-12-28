@@ -263,3 +263,76 @@ Auxiliary timer can count up or count down.
 ```bash
 /ontime/auxtimer/1/addtime <value-in-milliseconds>
 ```
+
+## Teleprompter
+
+These commands control the shared playback of the [teleprompter](/interface/automated/teleprompter), which every Controller and Follower screen shows. \
+An Independent screen scrolls on its own and isn't affected.
+
+:::caution
+Send `play`, `pause`, `toggle`, `next`, `previous` and `top` without a value. \
+Some controllers add a value such as `1` to every button press, and Ontime rejects the message when they do.
+:::
+
+### Start and pause the script
+**OSC Message**
+```bash
+/ontime/teleprompter/play
+/ontime/teleprompter/pause
+/ontime/teleprompter/toggle
+```
+
+### Set the reading speed
+The speed is in lines per minute, from 1 to 100. A negative speed reads back up the script.
+
+**OSC Message**
+```bash
+/ontime/teleprompter/speed <lines-per-minute>
+# Change the current speed by a number of lines per minute
+/ontime/teleprompter/speedBy <lines-per-minute>
+```
+
+### Move between events
+Only events with a script can be reached, and the index counts those events from 1. \
+`previous` returns to the start of the current event first, if the reader is already past its first line.
+
+**OSC Message**
+```bash
+/ontime/teleprompter/next
+/ontime/teleprompter/previous
+# Go to the start of the script
+/ontime/teleprompter/top
+# Go to the event loaded in Ontime
+/ontime/teleprompter/goto/loaded
+/ontime/teleprompter/goto/index <event-index>
+/ontime/teleprompter/goto/id <event-id>
+/ontime/teleprompter/goto/cue <event-cue>
+```
+
+### Nudge the script
+Moves the script by a number of lines, and a negative number moves it back.
+
+**OSC Message**
+```bash
+/ontime/teleprompter/scroll <number-of-lines>
+```
+
+### Change the reading mode
+The teleprompter can stop at the end of each event (`event`) or read through the whole script (`script`).
+
+**OSC Message**
+```bash
+/ontime/teleprompter/mode event
+/ontime/teleprompter/mode script
+/ontime/teleprompter/mode toggle
+```
+
+### Blackout follower screens
+The text disappears from every Follower screen while the playback carries on underneath.
+
+**OSC Message**
+```bash
+/ontime/teleprompter/blackout on
+/ontime/teleprompter/blackout off
+/ontime/teleprompter/blackout toggle
+```

@@ -118,3 +118,16 @@ Contains data related to the [auxiliary timer](/features/aux-timer).
   direction: 'count-down' | 'count-up'                          // counting direction
 }
 ````
+
+### ontime-teleprompter
+Contains the state of the [teleprompter](/interface/automated/teleprompter) shared by Controller and Follower screens.
+```ts
+{
+  playback: 'play' | 'pause'                                    // playback state
+  mode: 'event' | 'script'                                      // stop at the end of each event, or read the whole script
+  speed: number                                                 // lines per minute, negative when reading back
+  event: { id: string, cue: string, title: string } | null      // event at the reading position
+  ended: 'event' | 'script' | null                              // set when playback stops at the end of an event or script
+  blackout: 'on' | 'off'                                        // whether the Follower screens are blacked out
+}
+````

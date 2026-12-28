@@ -552,3 +552,94 @@ Message: {
     }
 }
 ```
+
+## Teleprompter
+
+These commands control the shared playback of the [teleprompter](/interface/automated/teleprompter), which every Controller and Follower screen shows. \
+An Independent screen scrolls on its own and isn't affected.
+
+Every command replies with the [state of the teleprompter](/api/data/runtime-data#ontime-teleprompter).
+
+**Response**
+```ts
+{
+    "tag": "teleprompter",
+    "payload": {
+        "playback": "play",
+        "mode": "event",
+        "speed": 25,
+        "event": { "id": "c2697f", "cue": "1.1", "title": "Welcome" },
+        "ended": null,
+        "blackout": "off"
+    }
+}
+```
+
+### Start and pause the script
+**Request**
+```bash
+Target: ws://<ip-address>:<port>/ws
+Message: {"tag": "teleprompter", "payload": "play"}
+Message: {"tag": "teleprompter", "payload": "pause"}
+Message: {"tag": "teleprompter", "payload": "toggle"}
+```
+
+### Set the reading speed
+The speed is in lines per minute, from 1 to 100. A negative speed reads back up the script.
+
+**Request**
+```bash
+Target: ws://<ip-address>:<port>/ws
+Message: {"tag": "teleprompter", "payload": {"speed": <lines-per-minute>}}
+# Change the current speed by a number of lines per minute
+Message: {"tag": "teleprompter", "payload": {"speedBy": <lines-per-minute>}}
+```
+
+### Move between events
+Only events with a script can be reached, and the index counts those events from 1. \
+`previous` returns to the start of the current event first, if the reader is already past its first line.
+
+**Request**
+```bash
+Target: ws://<ip-address>:<port>/ws
+Message: {"tag": "teleprompter", "payload": "next"}
+Message: {"tag": "teleprompter", "payload": "previous"}
+# Go to the start of the script
+Message: {"tag": "teleprompter", "payload": "top"}
+# Go to the event loaded in Ontime
+Message: {"tag": "teleprompter", "payload": {"goto": "loaded"}}
+Message: {"tag": "teleprompter", "payload": {"goto": {"index": <event-index>}}}
+Message: {"tag": "teleprompter", "payload": {"goto": {"id": "<event-id>"}}}
+Message: {"tag": "teleprompter", "payload": {"goto": {"cue": "<event-cue>"}}}
+```
+
+### Nudge the script
+Moves the script by a number of lines, and a negative number moves it back.
+
+**Request**
+```bash
+Target: ws://<ip-address>:<port>/ws
+Message: {"tag": "teleprompter", "payload": {"scroll": <number-of-lines>}}
+```
+
+### Change the reading mode
+The teleprompter can stop at the end of each event (`event`) or read through the whole script (`script`).
+
+**Request**
+```bash
+Target: ws://<ip-address>:<port>/ws
+Message: {"tag": "teleprompter", "payload": {"mode": "event"}}
+Message: {"tag": "teleprompter", "payload": {"mode": "script"}}
+Message: {"tag": "teleprompter", "payload": {"mode": "toggle"}}
+```
+
+### Blackout follower screens
+The text disappears from every Follower screen while the playback carries on underneath.
+
+**Request**
+```bash
+Target: ws://<ip-address>:<port>/ws
+Message: {"tag": "teleprompter", "payload": {"blackout": "on"}}
+Message: {"tag": "teleprompter", "payload": {"blackout": "off"}}
+Message: {"tag": "teleprompter", "payload": {"blackout": "toggle"}}
+```
