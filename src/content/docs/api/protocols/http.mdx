@@ -65,6 +65,8 @@ There is no expected payload for these GET requests
 | `GET <localhost:4001>/data/rundowns/current`   | Get the current rundown                                      |
 | `GET <localhost:4001>/data/session`            | Get current session stats.                                   |
 | `GET <localhost:4001>/data/settings`           | Get current application settings                             |
+| `GET <localhost:4001>/data/teleprompter/script`   | Get the script shown in the [teleprompter](/interface/automated/teleprompter) |
+| `GET <localhost:4001>/data/teleprompter/settings` | Get the teleprompter settings of the project              |
 | `GET <localhost:4001>/data/url-presets`        | Get currently defined [URL Presets](/features/url-presets)   |
 | `GET <localhost:4001>/data/view-settings`      | Get currently defined settings for views                     |
 
@@ -450,4 +452,92 @@ GET <localhost:4001>/api/auxtimer/1/stop
 **Request**
 ```bash
 GET <localhost:4001>/api/auxtimer/1/addtime/<value-in-milliseconds>
+```
+
+## Teleprompter
+
+These commands control the shared playback of the [teleprompter](/interface/automated/teleprompter), which every Controller and Follower screen shows. \
+An Independent screen scrolls on its own and isn't affected.
+
+Every command replies with the [state of the teleprompter](/api/data/runtime-data#ontime-teleprompter).
+
+**Response**
+```ts
+{
+    "payload": {
+        "playback": "play",
+        "mode": "event",
+        "speed": 25,
+        "event": { "id": "c2697f", "cue": "1.1", "title": "Welcome" },
+        "ended": null,
+        "blackout": "off"
+    }
+}
+```
+
+:::tip
+If a cue has spaces, send it as a query parameter, like `/api/teleprompter/goto?cue=Guest%20speaker`.
+:::
+
+### Start and pause the script
+**Request**
+```bash
+GET <localhost:4001>/api/teleprompter/play
+GET <localhost:4001>/api/teleprompter/pause
+GET <localhost:4001>/api/teleprompter/toggle
+```
+
+### Set the reading speed
+The speed is in lines per minute, from 1 to 100. A negative speed reads back up the script.
+
+**Request**
+```bash
+GET <localhost:4001>/api/teleprompter/speed/<lines-per-minute>
+# Change the current speed by a number of lines per minute
+GET <localhost:4001>/api/teleprompter/speedBy/<lines-per-minute>
+```
+
+### Move between events
+Only events with a script can be reached, and the index counts those events from 1. \
+`previous` returns to the start of the current event first, if the reader is already past its first line.
+
+**Request**
+```bash
+GET <localhost:4001>/api/teleprompter/next
+GET <localhost:4001>/api/teleprompter/previous
+# Go to the start of the script
+GET <localhost:4001>/api/teleprompter/top
+# Go to the event loaded in Ontime
+GET <localhost:4001>/api/teleprompter/goto/loaded
+GET <localhost:4001>/api/teleprompter/goto/index/<event-index>
+GET <localhost:4001>/api/teleprompter/goto/id/<event-id>
+GET <localhost:4001>/api/teleprompter/goto/cue/<event-cue>
+```
+
+### Nudge the script
+Moves the script by a number of lines, and a negative number moves it back.
+
+**Request**
+```bash
+GET <localhost:4001>/api/teleprompter/scroll/<number-of-lines>
+```
+
+### Change the reading mode
+The teleprompter can stop at the end of each event (`event`) or read through the whole script (`script`).
+
+**Request**
+```bash
+GET <localhost:4001>/api/teleprompter/mode/event
+GET <localhost:4001>/api/teleprompter/mode/script
+GET <localhost:4001>/api/teleprompter/mode/toggle
+```
+
+### Blackout follower screens
+The text disappears from every Follower screen while the playback carries on underneath.
+
+**Request**
+```bash
+GET <localhost:4001>/api/teleprompter/blackout/on
+GET <localhost:4001>/api/teleprompter/blackout/off
+GET <localhost:4001>/api/teleprompter/blackout/toggle
 ```
