@@ -1,26 +1,32 @@
 ---
 title: Cloud FAQ
-description: Frequently asked questions about Ontime Cloud hosting, stages, teams, billing, project portability, and production access.
+description: Answers about Ontime Cloud stages, sharing a rundown with clients, archives, Companion, updates, moving projects and what happens when a subscription ends.
 ---
+
+## Getting started
 
 ### What is a Stage
 
-Each stage is a slot that allows you to run Ontime. \
-Your stage limit depends on your Cloud subscription; see the [Ontime Cloud plans](https://www.getontime.no/pricing) for current limits.
-
-Stages are isolated and have their own projects, passwords, permissions and settings.
+A stage is Ontime online, with its own link. \
+Each stage has its own project, password and settings. You can use one for each show, or several for the tracks of the same event.
 
 ### What is the difference between installing Ontime in my machine or using Ontime Cloud
 
-Ontime is a server application. \
-Ontime Cloud is a hosted version of Ontime that runs online without requiring you to manage servers, networking, or updates.
+It is the same Ontime, and both use the same project files.
 
-Ontime itself is a server application. When you self-host Ontime, you are responsible for running the server, exposing it on a network, and ensuring it remains reachable by collaborators. \
-This works well in controlled environments, but can be impractical when working across locations, with external teams, or under time pressure.
+**When you install Ontime**, it runs on your computer or server. \
+It is free and works without internet, but you need to set up the network so that others can connect to it.
 
-Ontime Cloud removes this setup step by running Ontime for you.\
-Each stage is hosted online, accessible through a stable and secure URL, and available whenever you need it.\
-Cloud uses the same portable Ontime project format as local deployments.
+**With Ontime Cloud**, we run Ontime for you and your team can open it from anywhere. \
+You can also [follow several stages](/ontime-cloud/follow-your-stages/) on one timeline, [share the rundown](/ontime-cloud/share-a-rundown/) with a client and [archive your shows](/ontime-cloud/archive-your-shows/).
+
+### Can I move my project between Ontime Cloud and my computer
+
+Yes!
+
+Export the project file from one and import it in the other. See how to [export and import project files](/quick-tips/import-export/).
+
+This means you can prepare the show online and run it from your own computer, or the other way around.
 
 ### How many people can I invite to collaborate on my project
 
@@ -30,6 +36,33 @@ We want Ontime to be as valuable as possible for your production and believe tha
 
 Ontime does not, and will not have pricing per seat or collaborator.
 
+### Does everyone need an account
+
+No. Only the people who [manage your stages](/ontime-cloud/manage-teams/) need an account.
+
+Everyone else can open the link to the stage. If the stage has a password, they will need that too.
+
+## Preparing and running shows
+
+### Can I make sure nothing changes before the show
+
+Yes! Stop the stage when the preparation is done.
+
+While the stage is stopped no one can open it or make changes. \
+When you start it again the link is the same, and everything is as you left it.
+
+### Will Ontime update in the middle of my production
+
+No. A stage stays on the same version until you choose to upgrade it.
+
+See how to [upgrade a stage](/ontime-cloud/manage-stages/#manage-your-stages).
+
+### Can I follow several stages at the same time
+
+Yes! The [overview](/ontime-cloud/follow-your-stages/) shows your running stages on one timeline, with what is playing and what comes next.
+
+This is useful for events with parallel tracks, like the main stage, the broadcast and backstage, or when you have several shows on the same day.
+
 ### Can I use Companion with Ontime Cloud
 
 Yes!
@@ -38,6 +71,34 @@ Ontime Cloud supports the same [HTTP and WebSocket API](/api) as Ontime, meaning
 The Ontime Companion module also works as expected. It does not need OSC, which is not available in Cloud for security reasons.
 
 For connecting Companion to Ontime Cloud, please follow [the guide](/additional-notes/companion-module/#connecting-to-ontime-from-ontimes-companion-module).
+
+## Sharing and archiving
+
+### Can my client see the rundown without an account
+
+Yes! [Share the rundown](/ontime-cloud/share-a-rundown/) and send them the link. They can read it in the browser and export it to PDF, but cannot change anything.
+
+You can add a password and choose when the link expires. To remove access, delete the share.
+
+### How do I keep a record of my shows
+
+[Create an archive](/ontime-cloud/archive-your-shows/) when the show is over. You can look back at the rundown at any time, or use it to start another show.
+
+The archive is a separate copy, so you can delete the stage and use it for something else.
+
+## Plans
+
+### Why can I not create another stage
+
+Every stage you have counts towards your plan, including the ones which are stopped.
+
+[Archive](/ontime-cloud/archive-your-shows/) and delete a stage you no longer need, or see the [Ontime Cloud plans](https://www.getontime.no/pricing) for a plan with more stages.
+
+### What happens to my shows if I cancel the subscription
+
+You can use Ontime Cloud until the end of the billing period. After that we stop your stages, but we do not delete your projects, archives or shares.
+
+If you subscribe again, you can start your stages and continue where you left off.
 
 ### Can Studio customers request custom Cloud setups
 
