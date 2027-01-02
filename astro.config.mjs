@@ -148,6 +148,10 @@ export default defineConfig({
               link: "/ontime-cloud/manage-stages/",
             },
             {
+              label: "Follow your stages",
+              link: "/ontime-cloud/follow-your-stages/",
+            },
+            {
               label: "Share a rundown",
               link: "/ontime-cloud/share-a-rundown/",
             },
