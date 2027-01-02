@@ -3,18 +3,42 @@ title: ✨Ontime Cloud✨
 description: Ontime Cloud is the hosted version of Ontime for teams that need online rundown, stage timer, and production timing workflows without self-hosting.
 ---
 
-import { LinkCard } from "@astrojs/starlight/components";
+import { CardGrid, LinkCard } from "@astrojs/starlight/components";
 
-:::tip[Schedule a demo]
-If you have questions about workflows, we're happy to schedule a demo and give you a hands-on walkthrough. \
-[Get in touch!](mailto:mail@getontime.no)
-:::
+Ontime Cloud is the fastest way to run Ontime online, with tools to manage your team and your shows.
+
+![Five running stages on one timeline in the Ontime Cloud overview](../../../assets/ontime-cloud/dashboard-overview-wide.png)
+
+## What you can do with Ontime Cloud
+
+<CardGrid>
+  <LinkCard
+    title="Manage your stages"
+    href="/ontime-cloud/manage-stages/"
+    description="Start Ontime online with its own link. Use a stage for each show, or several for the tracks of one event."
+  />
+  <LinkCard
+    title="Follow your stages"
+    href="/ontime-cloud/follow-your-stages/"
+    description="See what is playing in all your running stages, and what comes next, on one timeline."
+  />
+  <LinkCard
+    title="Share a rundown"
+    href="/ontime-cloud/share-a-rundown/"
+    description="Send your client a read-only link to the running order. They can open it without an account."
+  />
+  <LinkCard
+    title="Archive your shows"
+    href="/ontime-cloud/archive-your-shows/"
+    description="Keep a record of your work, and start the next show from it."
+  />
+</CardGrid>
+
+You can also [invite your whole team](/ontime-cloud/manage-teams/) at no extra cost.
 
 ## Why Ontime Cloud
 
-Ontime Cloud is the fastest way to run Ontime online.
-
-It allows users to rely on Ontime anytime: \
+Ontime Cloud allows users to rely on Ontime anytime: \
 In pre-production phases and when setting up a network infrastructure is not viable.
 
 Ontime remains fully open-source and self-hostable. \
@@ -22,9 +46,15 @@ Your data remains portable and you can move between Cloud and local versions.
 
 Cloud stages also keep the integrations you already use: connect [Bitfocus Companion](/additional-notes/companion-module/) or the [HTTP/WebSocket API](/api/) to a Cloud stage the same way you would a local install.
 
+:::tip[Schedule a demo]
+If you have questions about workflows, we're happy to schedule a demo and give you a hands-on walkthrough. \
+[Get in touch!](mailto:mail@getontime.no)
+:::
+
 ## Subscription tiers
 
-Ontime Cloud is available in two plans, designed to support different user needs.
+Ontime Cloud is available in two plans, designed to support different user needs. \
+See the [current prices and limits](https://www.getontime.no/pricing).
 
 ### Ontime Cloud PRO
 
@@ -37,8 +67,6 @@ PRO is typically a good fit if you want:
 - to run Ontime online without setup
 - to collaborate with your team without managing infrastructure
 - predictable usage without long-term commitment
-- to [follow several stages](/ontime-cloud/follow-your-stages/) on one timeline
-- to [share the rundown](/ontime-cloud/share-a-rundown/) with a client and [keep a copy](/ontime-cloud/archive-your-shows/) of your latest shows
 
 :::tip[Discount eligibility]
 If you're an educational institution, non-profit, or facing financial constraints, feel free to reach out.  
@@ -47,14 +75,15 @@ If you're an educational institution, non-profit, or facing financial constraint
 
 ### Ontime Cloud STUDIO
 
-Ontime Cloud Studio is intended for teams manage several projects and need **more stages, shares and archives**.
+Ontime Cloud Studio is intended for teams that manage several projects and need **more stages, shares and archives**.
 
 Studio is useful for organisations running multiple shows, rooms, or venues who prefer not to manage their own hosting infrastructure. \
-On top of all the usual cloud features you also get features build specifically for busy studios:
+On top of all the usual cloud features you also get:
 
+- more stages, so you can run an event with several tracks while you prepare the next one
+- more [read-only links](/ontime-cloud/share-a-rundown/) for your clients
 - room to [archive your shows](/ontime-cloud/archive-your-shows/), year after year
-- more [read-only links](/ontime-cloud/share-a-rundown/), which keep your stage safe in production
-- more stages!
+- one-to-one help setting up
 
 In addition, Studio customers may request **optional Cloud extensions**, such as:
 
@@ -64,8 +93,6 @@ In addition, Studio customers may request **optional Cloud extensions**, such as
 
 These extensions are scoped per request and priced separately from the Studio subscription.
 
-Studio pricing depends on usage requirements and any optional extensions.
-
 ## Getting started
 
 To start using Ontime Cloud, visit our website and follow the signup flow.  
@@ -74,8 +101,8 @@ You can choose a plan during signup and switch later if your needs change.
 If you have questions or want to discuss Studio, feel free to get in touch.
 
 <LinkCard
-  title="Ontime's website"
-  href="https://www.getontime.no"
+  title="Choose a plan"
+  href="https://www.getontime.no/pricing"
   description="Sign up to start using Ontime Cloud"
 />
 
